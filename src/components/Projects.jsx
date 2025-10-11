@@ -127,7 +127,7 @@ const projects = [
         tgl: "Des 2023 - Jun 2024",
         desc: "Fitur permainan adalah alur cerita permainan pengiriman berdasarkan cara kerja J&T Express.",
         tech: ["Unity3D", "C#", "Ci4", "MySQL"],
-        href: "",
+        href: "https://jbrboolean.itch.io/kurir",
         preview: { type: "website", src: "https://jbrboolean.itch.io/kurir" }
     },
     {
