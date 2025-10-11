@@ -128,7 +128,7 @@ const projects = [
         desc: "Fitur permainan adalah alur cerita permainan pengiriman berdasarkan cara kerja J&T Express.",
         tech: ["Unity3D", "C#", "Ci4", "MySQL"],
         href: "",
-        preview: { type: "image", src: "/img/projects/preview.png" }
+        preview: { type: "website", src: "https://jbrboolean.itch.io/kurir" }
     },
     {
         title: "DUMMY KOLEKSI FRONT END",
