@@ -1,18 +1,21 @@
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp } from "react-icons/fa";
+import { socials as socialLinks, profile } from "../data/portfolio";
+
+const SOCIAL_ICONS = {
+    github: <FaGithub />,
+    linkedin: <FaLinkedin />,
+    twitter: <FaTwitter />,
+    whatsapp: <FaWhatsapp style={{ color: "#16a34a" }} />,
+};
 
 export default function Footer() {
     const year = new Date().getFullYear();
 
-    const socials = [
-        { name: "GitHub", href: "https://github.com/jabbarhanif", icon: <FaGithub /> },
-        { name: "LinkedIn", href: "https://www.linkedin.com/in/jabbar-08aab3261", icon: <FaLinkedin /> },
-        { name: "Whatsapp", href: "https://wa.me/6281232461759", icon: <FaWhatsapp className="text-green-500" /> },
-    ];
+    const socials = socialLinks.map((s) => ({ name: s.label, href: s.href, icon: SOCIAL_ICONS[s.id] || <FaGithub /> }));
 
     return (
         <div className="relative">
-            {/* 👾 karakter lucu berjalan */}
             {["🐧"].map((char, i) => (
                 <motion.div
                     key={i}
@@ -26,20 +29,19 @@ export default function Footer() {
                         ease: "linear",
                         delay: i * 1,
                     }}
-                // style={{ top: -40 * i }} // biar tiap karakter beda jalur
                 >
                     {char}
                 </motion.div>
             ))}
             <motion.div
                 className="absolute -top-10 left-0 text-3xl select-none"
-                initial={{ x: "100vw" }}            // mulai dari luar kanan layar
+                initial={{ x: "100vw" }}
                 animate={{
-                    x: "-100%",                       // jalan sampai luar kiri
-                    y: [0, -20, 20, -10, 0],          // zig-zag naik turun
+                    x: "-100%",
+                    y: [0, -20, 20, -10, 0],
                 }}
                 transition={{
-                    duration: 30,                     // lebih pelan (30 detik)
+                    duration: 30,
                     repeat: Infinity,
                     ease: "linear",
                 }}
@@ -47,30 +49,17 @@ export default function Footer() {
                 👾
             </motion.div>
 
-            {/* <motion.div
-                className="text-3xl"
-                initial={{ x: "-100%" }}
-                animate={{ x: "100%" }}
-                transition={{
-                    repeat: Infinity,
-                    duration: 10,
-                    ease: "linear",
-                }}
-            >
-                🐧
-            </motion.div> */}
-
-            <footer className="relative mt-20 border-t border-white/10 bg-gray-950/80 backdrop-blur">
+            <footer className="relative mt-20" style={{ borderTop: "1px solid var(--app-line)", background: "var(--app-surface)" }}>
                 <div className="max-w-6xl mx-auto px-6 py-12 text-center text-sm">
-                    {/* social links */}
-                    <div className="flex justify-center gap-5 mb-6">
+                    <div className="flex justify-center gap-3 mb-6">
                         {socials.map((s) => (
                             <a
                                 key={s.name}
                                 href={s.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center w-10 h-10 rounded-full ring-1 ring-white/15 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 transition text-xl"
+                                className="inline-flex items-center justify-center w-11 h-11 rounded-full transition hover:-translate-y-0.5 text-xl"
+                                style={{ border: "1px solid var(--app-line)", background: "var(--app-surface-2)", color: "var(--app-text)" }}
                                 aria-label={s.name}
                             >
                                 {s.icon}
@@ -78,16 +67,14 @@ export default function Footer() {
                         ))}
                     </div>
 
-                    {/* divider */}
-                    <div className="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-white/15 to-transparent mb-6" />
+                    <div className="h-px w-24 mx-auto mb-6" style={{ background: "var(--app-line)" }} />
 
-                    {/* copyright */}
-                    <p className="text-gray-400">
-                        © {year} <span className="font-medium text-white">Hanif Jabbar Ilmi Sumitra</span>
+                    <p style={{ color: "var(--app-muted)" }}>
+                        © {year} <span className="font-bold" style={{ color: "var(--app-text)" }}>{profile.name}</span>
                     </p>
-                    <p className="mt-2 text-gray-500">
+                    <p className="mt-2" style={{ color: "var(--app-muted)" }}>
                         Built with{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-fuchsia-400 font-medium">
+                        <span className="t-gradient-text font-semibold">
                             React, Tailwind CSS & Three.js
                         </span>
                     </p>

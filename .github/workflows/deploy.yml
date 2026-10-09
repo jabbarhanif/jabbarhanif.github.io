@@ -3,7 +3,12 @@ name: Deploy React app to GitHub Pages
 on:
   push:
     branches:
-      - main   # ganti kalau kamu kerja di branch lain
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -13,6 +18,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VITE_LOBOOTENTIKASI_CSS_URL: ${{ vars.VITE_LOBOOTENTIKASI_CSS_URL }}
+      VITE_LOBOOTENTIKASI_TOKEN: ${{ secrets.VITE_LOBOOTENTIKASI_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,7 +31,18 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Validate deployment configuration
+        run: |
+          if [ -z "$VITE_LOBOOTENTIKASI_CSS_URL" ]; then
+            echo "::error::Set the VITE_LOBOOTENTIKASI_CSS_URL Actions variable."
+            exit 1
+          fi
+          if [ -z "$VITE_LOBOOTENTIKASI_TOKEN" ]; then
+            echo "::error::Set the VITE_LOBOOTENTIKASI_TOKEN Actions secret."
+            exit 1
+          fi
 
       - name: Build
         run: npm run build

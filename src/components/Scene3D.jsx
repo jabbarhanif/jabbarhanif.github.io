@@ -80,7 +80,7 @@ function SpinningBox({ spin, photos = [], onPointerActivity }) {
                     key={i}
                     attach={`material-${i}`}
                     map={textures[i] ?? null}
-                    color={textures[i] ? "white" : "royalblue"}
+                    color={textures[i] ? "white" : "#2563eb"}
                     metalness={0.25}
                     roughness={0.35}
                 />
@@ -105,10 +105,10 @@ export default function Scene3D({
     dpr = 1,
     className = "",
     photos = [],
-    background = "#0f172a",
+    background = "#0d1730",
 }) {
     const [visible, setVisible] = useState(true);
-    const [userDragging, setUserDragging] = useState(false);
+    const userDraggingRef = useRef(false);
     const [spin, setSpin] = useState(true);
     const [showHint, setShowHint] = useState(true);
     const idleTimeout = useRef(null);
@@ -125,10 +125,10 @@ export default function Scene3D({
     const markUserActivity = () => {
         setShowHint(false);
         setSpin(false);
-        setUserDragging(true);
+        userDraggingRef.current = true;
         clearTimeout(idleTimeout.current);
         idleTimeout.current = setTimeout(() => {
-            setUserDragging(false);
+            userDraggingRef.current = false;
             setSpin(true);
         }, 2200);
     };

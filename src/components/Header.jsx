@@ -1,7 +1,9 @@
 // Header.jsx
 import { useEffect, useRef, useState } from "react";
+import { nav, profile } from "../data/portfolio";
+import ThemeToggle from "./ThemeToggle";
 
-export default function Header() {
+export default function Header({ onEnterGame, theme, setTheme }) {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const firstLinkRef = useRef(null);
@@ -43,67 +45,70 @@ export default function Header() {
         return () => document.removeEventListener("click", onClick);
     }, []);
 
-    const nav = [
-        { label: "Profil", href: "#profil" },
-        { label: "Contact", href: "#contact" },
-        { label: "Project", href: "#projects" },
-        { label: "Experience", href: "#experience" },
-    ];
-
     return (
         <>
-            {/* not-prose mencegah Tailwind Typography mewarnai <a> */}
             <div
-                className={[
-                    "fixed inset-x-0 top-0 z-[100] not-prose text-white",
-                    "transition-all duration-300",
-                    scrolled
-                        ? "bg-black/85 supports-[backdrop-filter:blur(0)]:backdrop-blur border-b border-white/10 shadow-lg"
-                        : "bg-black/80 supports-[backdrop-filter:blur(0)]:backdrop-blur",
-                ].join(" ")}
-                style={{ WebkitBackdropFilter: "blur(8px)" }}
+                className="fixed inset-x-0 top-0 z-[100] not-prose transition-all duration-300"
+                style={{
+                    background: "var(--app-surface)",
+                    borderBottom: "1px solid var(--app-line)",
+                    color: "var(--app-text)",
+                    boxShadow: scrolled ? "var(--app-shadow)" : "none",
+                    WebkitBackdropFilter: "blur(10px)",
+                    backdropFilter: "blur(10px)",
+                }}
             >
                 <header className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6">
-                    <div className="flex h-16 sm:h-20 items-center justify-between">
+                    <div className="flex h-16 sm:h-20 items-center justify-between gap-3">
                         <a
                             href="/"
                             className="group inline-flex items-center gap-3 min-w-0"
                             aria-label="Go to homepage"
+                            style={{ color: "var(--app-text)" }}
                         >
-                            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white shadow-md transition-transform group-hover:scale-105">
-                                <span className="text-sm font-extrabold tracking-wide">jbr</span>
+                            <div
+                                className="grid h-10 w-10 place-items-center rounded-xl text-white shadow-md transition-transform group-hover:scale-105"
+                                style={{ background: "linear-gradient(135deg,#1d4ed8,#38bdf8)" }}
+                            >
+                                <span className="text-sm font-extrabold tracking-wide">{profile.initials}</span>
                             </div>
 
-                            {/* Nama + subtitle: putih 100% */}
                             <div className="text-left min-w-0">
-                                <span className="block text-sm sm:text-lg font-semibold leading-tight !text-white break-words">
-                                    Hanif Jabbar Ilmi Sumitra
+                                <span className="block text-sm sm:text-lg font-semibold leading-tight break-words" style={{ color: "var(--app-text)" }}>
+                                    {profile.name}
                                 </span>
-                                <span className="block text-xs sm:text-sm leading-4 !text-white">
-                                    Creative Software Developer
+                                <span className="block text-xs sm:text-sm leading-4" style={{ color: "var(--app-muted)" }}>
+                                    {profile.title}
                                 </span>
                             </div>
                         </a>
 
-                        {/* Nav desktop: paksa putih di semua state */}
+                        {/* Nav desktop */}
                         <nav className="hidden lg:flex items-center gap-2" aria-label="Primary">
                             {nav.map((item) => (
                                 <a
                                     key={item.href}
                                     href={item.href}
-                                    className="px-3 py-2 text-[15px] font-medium rounded-md hover:bg-white/10 transition
-                             !text-white hover:!text-white focus:!text-white focus-visible:!text-white active:!text-white visited:!text-white
-                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                                    className="px-3 py-2 text-[15px] font-semibold rounded-md transition hover:underline underline-offset-4"
+                                    style={{ color: "var(--app-text)" }}
                                 >
                                     {item.label}
                                 </a>
                             ))}
-                            <div className="mx-2 h-6 w-px bg-white/20" />
+                            <div className="mx-2 h-6 w-px" style={{ background: "var(--app-line)" }} />
+                            <ThemeToggle theme={theme} setTheme={setTheme} compact />
+                            <button
+                                type="button"
+                                onClick={onEnterGame}
+                                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold transition"
+                                style={{ border: "1px solid var(--app-line)", background: "var(--app-surface-2)", color: "var(--app-text)", minHeight: 40 }}
+                            >
+                                🎮 Game Mode
+                            </button>
                             <a
                                 href="#contact"
-                                className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ring-1 ring-white/25 shadow-sm transition hover:shadow-md
-                           bg-gradient-to-r from-indigo-500 to-fuchsia-500
-                           !text-white hover:!text-white focus:!text-white visited:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                                className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold shadow-sm transition hover:brightness-110"
+                                style={{ background: "linear-gradient(135deg,#1d4ed8,#38bdf8)", color: "#fff", minHeight: 40 }}
                             >
                                 Hire me
                                 <svg width="18" height="18" viewBox="0 0 24 24" className="-mr-0.5" aria-hidden="true">
@@ -112,34 +117,35 @@ export default function Header() {
                             </a>
                         </nav>
 
-                        {/* Toggle mobile — XXL (64px) */}
-                        <button
-                            type="button"
-                            onClick={() => setOpen((v) => !v)}
-                            className="lg:hidden inline-flex h-16 w-16 items-center justify-center rounded-2xl
-             ring-2 ring-white/50 bg-white/10 hover:bg-white/15 active:bg-white/20
-             text-gray-900 dark:text-gray-200 shadow-lg transition
-             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-                            aria-label="Toggle menu"
-                            aria-expanded={open}
-                            aria-controls="mobile-nav"
-                        >
-                            <svg
-                                className={`transition-transform ${open ? "rotate-90" : ""}`}
-                                width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"
+                        {/* Toggle mobile */}
+                        <div className="lg:hidden flex items-center gap-2">
+                            <ThemeToggle theme={theme} setTheme={setTheme} compact />
+                            <button
+                                type="button"
+                                onClick={() => setOpen((v) => !v)}
+                                className="inline-flex h-12 w-12 items-center justify-center rounded-xl transition"
+                                style={{ border: "2px solid var(--app-line)", background: "var(--app-surface-2)", color: "var(--app-text)" }}
+                                aria-label="Toggle menu"
+                                aria-expanded={open}
+                                aria-controls="mobile-nav"
                             >
-                                {open ? (
-                                    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
-                                ) : (
-                                    <path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
-                                )}
-                            </svg>
-                        </button>
+                                <svg
+                                    className={`transition-transform ${open ? "rotate-90" : ""}`}
+                                    width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"
+                                >
+                                    {open ? (
+                                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                                    ) : (
+                                        <path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                                    )}
+                                </svg>
+                            </button>
+                        </div>
 
                     </div>
                 </header>
 
-                {/* Mobile nav: paksa putih di semua state */}
+                {/* Mobile nav */}
                 <div
                     id="mobile-nav"
                     className={[
@@ -149,7 +155,8 @@ export default function Header() {
                 >
                     <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 pb-4">
                         <nav
-                            className="grid gap-1 rounded-xl bg-black/85 p-2 ring-1 ring-white/10 shadow-lg"
+                            className="grid gap-1 rounded-xl p-2 shadow-lg"
+                            style={{ background: "var(--app-surface)", border: "1px solid var(--app-line)" }}
                             aria-label="Mobile"
                         >
                             {nav.map((item, idx) => (
@@ -157,18 +164,27 @@ export default function Header() {
                                     key={item.href}
                                     href={item.href}
                                     ref={idx === 0 ? firstLinkRef : undefined}
-                                    className="rounded-lg px-3 py-3.5 text-base leading-5 font-medium
-                             !text-white hover:!text-white focus:!text-white active:!text-white visited:!text-white
-                             hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                                    className="rounded-lg px-3 py-3.5 text-base leading-5 font-semibold"
+                                    style={{ color: "var(--app-text)" }}
                                 >
                                     {item.label}
                                 </a>
                             ))}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setOpen(false);
+                                    onEnterGame?.();
+                                }}
+                                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-base font-bold"
+                                style={{ border: "1px solid var(--app-line)", background: "var(--app-surface-2)", color: "var(--app-text)", minHeight: 48 }}
+                            >
+                                🎮 Enter Game Mode
+                            </button>
                             <a
                                 href="#contact"
-                                className="mt-2 inline-flex items-center justify-center rounded-xl px-4 py-3.5 text-base font-semibold ring-1 ring-white/20 shadow-sm
-                           bg-gradient-to-r from-indigo-500 to-fuchsia-500
-                           !text-white hover:!text-white focus:!text-white visited:!text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                                className="mt-2 inline-flex items-center justify-center rounded-xl px-4 py-3.5 text-base font-bold"
+                                style={{ background: "linear-gradient(135deg,#1d4ed8,#38bdf8)", color: "#fff", minHeight: 48 }}
                             >
                                 Hire me
                             </a>
