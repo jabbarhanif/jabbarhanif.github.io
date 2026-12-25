@@ -14,7 +14,7 @@ export const profile = {
   location: 'Surabaya, Indonesia',
   since: 2021,
   email: 'jabb.jbr@gmail.com',
-  phone: '+62 812-3246-1759',
+  phone: '+62 817-900-600-8',
 };
 
 // Teks **bold** akan dirender sebagai <strong> (Normal) dan panel info (Game).
@@ -337,8 +337,8 @@ export const contacts = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    value: '+62 812-3246-1759',
-    href: 'https://wa.me/6281232461759',
+    value: '+62 817-900-600-8',
+    href: 'https://wa.me/628179006008',
   },
   { id: 'email', label: 'Email', value: 'jabb.jbr@gmail.com', href: 'mailto:jabb.jbr@gmail.com' },
   { id: 'github', label: 'GitHub', value: '@jabbarhanif', href: 'https://github.com/jabbarhanif' },
@@ -346,8 +346,8 @@ export const contacts = [
 
 export const socials = [
   { id: 'github', label: 'GitHub', href: 'https://github.com/jabbarhanif' },
-  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/jabbar-08aab3261' },
-  { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/6281232461759' },
+  // { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/jabbar-08aab3261' },
+  { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/628179006008' },
 ];
 
 export const nav = [
